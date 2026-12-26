@@ -1,0 +1,27 @@
+
+ RUN  v3.2.7 /Users/mohammadzeineddine/Documents/UPWORK-Commercial-Fast-Track-20261226/Authority-Lab
+
+ ✓ tests/unit.test.ts > webhook HMAC signatures > accepts a valid sha256 signature 1ms
+ ✓ tests/unit.test.ts > webhook HMAC signatures > rejects tampered payloads 0ms
+ ✓ tests/unit.test.ts > CRM payload validation > accepts a valid payload 1ms
+ ✓ tests/unit.test.ts > CRM payload validation > rejects unknown event types 1ms
+ ✓ tests/unit.test.ts > idempotency keys > is stable for the same business event 0ms
+ ✓ tests/unit.test.ts > idempotency keys > changes when the event id changes 0ms
+stdout | tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > retries a failed write instead of acknowledging a nonexistent job
+{"scenario":"before_write","first_http":500,"retry_http":202,"queued_jobs":1}
+
+stdout | tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > recognizes a committed job when the first acknowledgement was lost
+{"scenario":"after_write","first_http":500,"retry_http":202,"queued_jobs":1}
+
+stdout | tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > uses the same queue identity on concurrent retries
+{"scenario":"concurrent_mock","requests":20,"queued_jobs":1}
+
+ ✓ tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > retries a failed write instead of acknowledging a nonexistent job 105ms
+ ✓ tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > recognizes a committed job when the first acknowledgement was lost 3ms
+ ✓ tests/authority-fault.test.ts > queue acknowledgement failure recovery (mock-backed handler tests) > uses the same queue identity on concurrent retries 8ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  20:06:26
+   Duration  389ms (transform 56ms, setup 0ms, collect 141ms, tests 121ms, environment 0ms, prepare 69ms)
+

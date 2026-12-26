@@ -5,7 +5,6 @@ import type { Queue } from "bullmq";
 import type { Redis } from "ioredis";
 import type { AppConfig } from "../config/env.js";
 import { crmWebhookSchema, type WebhookJobData } from "../schemas/crmWebhook.js";
-import { IdempotencyStore } from "../services/idempotencyStore.js";
 import { HttpError } from "../utils/errors.js";
 import { createIdempotencyKey } from "../utils/idempotency.js";
 import { verifyWebhookSignature } from "../utils/hmac.js";
@@ -16,7 +15,7 @@ type AppDependencies = {
   queue: Queue<WebhookJobData>;
 };
 
-export async function buildApp({ config, redis, queue }: AppDependencies): Promise<FastifyInstance> {
+export async function buildApp({ config, queue }: AppDependencies): Promise<FastifyInstance> {
   const app = Fastify({
     logger: {
       level: config.LOG_LEVEL,
@@ -28,8 +27,6 @@ export async function buildApp({ config, redis, queue }: AppDependencies): Promi
     max: 120,
     timeWindow: "1 minute"
   });
-
-  const idempotencyStore = new IdempotencyStore(redis);
 
   app.addContentTypeParser("application/json", { parseAs: "string" }, (_request, body, done) => {
     done(null, body);
@@ -67,14 +64,15 @@ export async function buildApp({ config, redis, queue }: AppDependencies): Promi
     const payload = crmWebhookSchema.parse(parsedJson);
     const idempotencyKey = createIdempotencyKey(payload);
     const jobId = idempotencyKey;
-    const duplicate = await idempotencyStore.reserve(idempotencyKey, jobId);
+    // The queue is the acceptance authority. Do not acknowledge a separate reservation.
+    const existingJob = await queue.getJob(jobId);
 
-    if (!duplicate.accepted) {
+    if (existingJob) {
       return reply.status(202).send({
         accepted: false,
         duplicate: true,
         idempotencyKey,
-        jobId: duplicate.existingJobId ?? jobId
+        jobId: existingJob.id ?? jobId
       });
     }
 
