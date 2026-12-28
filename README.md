@@ -9,6 +9,16 @@ No client code, customer data, credentials, or production records are included.
 **Need dependable webhooks, APIs or background jobs in your own product?** [Send a scoped engineering brief](https://docs.google.com/forms/d/e/1FAIpQLSeTtJoymcR3Zr4JdVvCq8lY1yuiyp6w_FI_hqiLG6IvEJgqDg/viewform) or [review my wider engineering work](https://mjszeineddine.github.io/). This repository is an open-source demonstration, not a client engagement.
 
 
+## Engineering case study: recover a lost webhook acknowledgement
+
+A queue write can fail after an idempotency reservation, leaving a retry falsely acknowledged as a duplicate. I reproduced this failure and developed an isolated repair candidate, with nine passing local unit and fault-injection tests. Three additional real Redis/BullMQ tests are part of the public CI validation; inspect the actual checks rather than assuming production readiness.
+
+- [Read the case study, observed results, and limitations](https://github.com/MJszeineddine/reliable-webhook-worker/tree/authority-proof-20261226/docs/authority-proof).
+- [Review the proposed changes and CI checks](https://github.com/MJszeineddine/reliable-webhook-worker/pull/1).
+- [Request a scoped integration repair on Upwork](https://www.upwork.com/freelancers/~0108bf9dfc98b94e9a). Share the symptom, expected behavior, and sanitized logs before agreeing on a milestone.
+
+This is a public engineering demonstration, not a client result, production guarantee, or exactly-once delivery claim. The experimental code remains on its own branch.
+
 ## What It Demonstrates
 
 - Fastify webhook receiver in strict TypeScript
