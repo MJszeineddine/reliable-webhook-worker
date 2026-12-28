@@ -18,8 +18,7 @@ export function createWebhookQueue(config: Pick<AppConfig, "QUEUE_NAME" | "JOB_A
         delay: config.JOB_BACKOFF_MS
       },
       removeOnComplete: {
-        age: 60 * 60 * 24,
-        count: 1000
+        age: 60 * 60 * 24 * 7
       },
       removeOnFail: false
     }

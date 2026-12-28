@@ -56,6 +56,8 @@ flowchart LR
 
 ## Quick Start
 
+Requires Node.js 22.12 or later on this experimental branch.
+
 ```bash
 npm install
 cp .env.example .env
@@ -116,7 +118,7 @@ Set `data.status` to `terminal_failure` to simulate a permanent failure that sho
 npm run lint
 npm test
 npm run build
-npm audit --omit=dev
+npm audit
 docker compose config
 ```
 

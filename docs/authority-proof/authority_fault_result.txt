@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /Users/mohammadzeineddine/Documents/UPWORK-Commercial-Fast-Track-20261226/Authority-Lab
+
+stdout | tests/authority-fault.test.ts > incident reproduction: queue unavailable after reservation > reproduces a false duplicate acknowledgement without a queued job
+{"first_http":500,"retry_http":202,"retry_duplicate":true,"queued_jobs":0,"scope":"synthetic fault injection against actual handler; Redis and queue mocked"}
+
+ ✓ tests/authority-fault.test.ts > incident reproduction: queue unavailable after reservation > reproduces a false duplicate acknowledgement without a queued job 124ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:05:43
+   Duration  470ms (transform 49ms, setup 0ms, collect 131ms, tests 124ms, environment 0ms, prepare 50ms)
+
