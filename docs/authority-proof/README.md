@@ -26,3 +26,9 @@ Reproduce one existing failure, trace the acceptance boundary, agree the invaria
 Public baseline: https://github.com/MJszeineddine/reliable-webhook-worker (main baseline; experimental candidate is on branch authority-proof-20261226).
 
 Publication note: remote main at 04216478778990a4b716ed65928d87f840eef146 was checked against the original local source and test files before publishing. No change is made to main.
+
+## December 28 verification and dependency update
+
+The first public CI run executed the three additional recovery tests against actual Redis/BullMQ: 16 tests passed, one Redis-unavailable fallback was intentionally skipped. The injected failures occurred before and after a real queue write, and twenty simultaneous signed requests produced a single waiting job. [Inspect CI run 52292775907](https://github.com/MJszeineddine/reliable-webhook-worker/actions/runs/52292775907). That run failed its separate dependency security audit; it was not a green overall build.
+
+The experimental branch upgrades affected dependencies, requires Node 22.12+, and was checked with a full dependency audit locally. The existing CI workflow retains its production dependency audit. Local full audit returned zero known vulnerabilities; local TypeScript lint and build passed. The Mac's Node 20 runtime is below the updated test runner requirement, so the complete updated compatibility suite must be verified on GitHub CI. The experimental branch is not approved for production and has not been merged.
